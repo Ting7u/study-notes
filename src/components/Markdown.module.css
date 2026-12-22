@@ -1,0 +1,156 @@
+.md {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+
+/* ---------- 标题：层级靠颜色和记号区分 ---------- */
+.md :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 76px;
+  line-height: 1.4;
+  color: var(--ink-strong);
+}
+.md :is(h1, h2) {
+  font-size: 1.5rem;
+  margin: 2.6em 0 1em;
+  padding-bottom: 0.4em;
+  color: var(--accent);
+  border-bottom: 2px solid var(--line);
+}
+.md h3 {
+  font-size: 1.22rem;
+  margin: 2em 0 0.7em;
+  padding-left: 0.6em;
+  border-left: 4px solid var(--accent);
+}
+.md h4 {
+  font-size: 1.08rem;
+  margin: 1.6em 0 0.6em;
+  color: var(--teal);
+}
+.md :is(h5, h6) {
+  font-size: 1rem;
+  margin: 1.4em 0 0.5em;
+  color: var(--muted);
+}
+.md > :first-child {
+  margin-top: 1.2em;
+}
+
+/* ---------- 强调 ---------- */
+.md strong {
+  color: var(--bold);
+  font-weight: 700;
+}
+/* 中文斜体难看，改成荧光笔 */
+.md em {
+  font-style: normal;
+  color: var(--mark-ink);
+  background: var(--mark);
+  padding: 0.08em 0.25em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.md em strong {
+  color: inherit;
+}
+
+.md a {
+  text-underline-offset: 3px;
+}
+.md li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+.md :not(pre) > code {
+  background: var(--accent-soft);
+  color: var(--ink-strong);
+  border: 0;
+  border-radius: 5px;
+  padding: 0.1em 0.4em;
+  font-size: 0.86em;
+}
+.md hr {
+  border: 0;
+  border-top: 1px dashed var(--line);
+  margin: 2.5em 0;
+}
+
+/* ---------- 表格 ---------- */
+.md table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.md table :is(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55em 0.9em;
+  min-width: 5em;
+}
+.md table th {
+  background: var(--panel);
+  color: var(--ink-strong);
+}
+.md table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- 引用与 Obsidian 提示框 ---------- */
+.md blockquote {
+  margin: 1.2em 0;
+  padding: 0.8rem 1rem;
+  font-size: 0.96rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 0;
+  border-left: 4px solid var(--line);
+  border-radius: 0 10px 10px 0;
+}
+.md blockquote:global(.callout) {
+  --callout: var(--accent);
+  border-left-color: var(--callout);
+  background: color-mix(in srgb, var(--callout) 9%, transparent);
+}
+.md blockquote:is([data-callout="tip"], [data-callout="success"]) {
+  --callout: var(--teal);
+}
+.md blockquote:is([data-callout="warning"], [data-callout="caution"], [data-callout="important"]) {
+  --callout: #d9780b;
+}
+.md blockquote:is([data-callout="danger"], [data-callout="bug"], [data-callout="error"]) {
+  --callout: #dc3f4f;
+}
+.md :global(.callout-title) {
+  color: var(--callout);
+  font-weight: 700;
+  margin-bottom: 0.2em;
+}
+.md blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 手机：标题小一号 */
+@media (max-width: 47.99em) {
+  .md :is(h1, h2) {
+    font-size: 1.28rem;
+    margin-top: 2em;
+  }
+  .md h3 {
+    font-size: 1.12rem;
+  }
+  .md h4 {
+    font-size: 1.02rem;
+  }
+}
+
+:global(body [data-rmiz-modal-overlay="visible"]) {
+  background-color: var(--mantine-color-body);
+}

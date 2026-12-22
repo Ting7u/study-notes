@@ -1,0 +1,85 @@
+.block {
+  margin: 1.2em 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--code-bg);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem 0.25rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font: 600 0.75rem/1.8 var(--mantine-font-family-monospace);
+}
+.copy {
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.copy:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.body {
+  display: flex;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.numbers {
+  flex: none;
+  padding: 0.75rem 0 0.75rem 1rem;
+  text-align: right;
+  white-space: pre;
+  color: var(--muted);
+  user-select: none;
+}
+.block .pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.block .pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+/* 语法颜色跟随深浅色 */
+.pre span {
+  color: var(--shiki-light);
+}
+:global([data-mantine-color-scheme="dark"]) .pre span {
+  color: var(--shiki-dark);
+}
+
+/* 手机：贴边显示、隐藏行号，多留些横向空间 */
+@media (max-width: 47.99em) {
+  .block {
+    margin-inline: calc(-1 * var(--mantine-spacing-md));
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .numbers {
+    display: none;
+  }
+  .body {
+    font-size: 0.8rem;
+  }
+}
